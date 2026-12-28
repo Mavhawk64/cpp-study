@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cpp-study</title>
+<!-- Markdown viewer. From the repo root: python3 -m http.server -b 127.0.0.1 8000 -->
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+  table { display: block; overflow-x: auto; border-collapse: collapse; }
+  th, td { border: 1px solid #8886; padding: .3rem .6rem; text-align: left; }
+  code { font-family: ui-monospace, monospace; background: #8882; padding: .1em .3em; }
+  pre { overflow-x: auto; background: #8882; padding: 1rem; }
+  pre code { background: none; padding: 0; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js" integrity="sha384-jNEnTuqSGgoM4cVRjeXME34uTqvv20hwdAqBzDjqmbTZwzOIJeKLFnuBpgC8yIYU" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav id="nav" hidden><button type="button" onclick="location.hash = ''">&larr; Go back</button></nav>
+<section id="home" hidden>
+  <h1>Exercises</h1>
+  <ul id="list"></ul>
+  <p><a href="#exercises/README.md">Exercise status</a> · <a href="#AGENTS.md">Tutor rules</a></p>
+  <hr>
+</section>
+<main id="page"></main>
+<script>
+const $ = id => document.getElementById(id);
+
+async function get(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  if (!r.ok) throw new Error(`${path}: ${r.status} ${r.statusText}`);
+  return r.text();
+}
+
+// Python's file server lists a directory as links; keep the NNN-name/ ones.
+async function listExercises() {
+  const doc = new DOMParser().parseFromString(await get("exercises/"), "text/html");
+  const dirs = [...doc.querySelectorAll("a")].map(a => a.getAttribute("href"))
+    .filter(h => /^\d+-[^/]*\/$/.test(h)).sort();
+  $("list").replaceChildren(...await Promise.all(dirs.map(async dir => {
+    const path = `exercises/${dir}README.md`;
+    const text = await get(path).catch(() => "");
+    const a = document.createElement("a");
+    a.href = "#" + path;
+    a.textContent = text.match(/^# (.+)/m)?.[1] ?? dir;
+    const li = document.createElement("li");
+    li.append(a);
+    return li;
+  })));
+}
+
+async function show() {
+  const path = location.hash.slice(1);
+  $("nav").hidden = !path;
+  $("home").hidden = !!path;
+  try {
+    if (!path) await listExercises();
+    const file = path || "README.md";
+    const html = marked.parse(await get(file));
+    if (path !== location.hash.slice(1)) return; // the user has moved on
+    $("page").innerHTML = html;
+    // Links between Markdown files stay in this viewer.
+    for (const a of $("page").querySelectorAll("a[href]")) {
+      const url = new URL(a.getAttribute("href"), new URL(file, location.origin + location.pathname));
+      const base = new URL(".", location.href.split("#")[0]).href;
+      a.href = url.href.startsWith(base) && url.pathname.endsWith(".md")
+        ? "#" + url.href.slice(base.length).split("#")[0] : url.href;
+    }
+    document.title = $("page").querySelector("h1")?.textContent ?? "cpp-study";
+  } catch (e) {
+    $("page").textContent = location.protocol === "file:"
+      ? "Start the server first: python3 -m http.server -b 127.0.0.1 8000"
+      : "Could not load this page. " + e.message;
+  }
+  scrollTo(0, 0);
+}
+
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

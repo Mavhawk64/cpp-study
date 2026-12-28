@@ -91,6 +91,7 @@ perf.data*
 
 # Editor and OS files
 .DS_Store
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 *.swp

@@ -4,8 +4,9 @@ Deliberate practice in low-level, modern C++ (C++17/20), working toward
 high-assurance scientific and aerospace software.
 
 Every line of C++ here is written by hand. AI is used only as a tutor: it sets
-problems, asks questions, and reviews finished work. The one exception is
-`run.sh`, a small AI-written helper that compiles and runs a file or directory.
+problems, asks questions, and reviews finished work. The exceptions are
+two small AI-written helpers: `run.sh`, which compiles and runs a file or
+directory, and `index.html`, which displays these Markdown files.
 The rules it follows are in [AGENTS.md](AGENTS.md). All material is public and
 unclassified, and all data is synthetic.
 
@@ -20,6 +21,11 @@ unclassified, and all data is synthetic.
 
 Useful requests: `next challenge`, `hint`, `stronger hint`, `review 001`,
 `explain <concept>`, `quiz me`, `mock interview`.
+
+## Reading these files in a browser
+
+From the repository root, run `python3 -m http.server -b 127.0.0.1 8000`, then
+open <http://127.0.0.1:8000>. New exercises are listed automatically.
 
 ## Roadmap
 
@@ -41,7 +47,7 @@ Debugging and testing run through every stage.
 
 The goal is to be effective where AI tools are prohibited, so practice that way:
 
-- Turn off AI completion in your editor for this repository.
+- Keep inline AI off. `.vscode/settings.json` does this for VS Code.
 - Attempt each exercise with only a compiler, a debugger, and reference
   documentation before asking for a hint.
 - Record the hints you used. Fewer over time is the best sign of progress.
