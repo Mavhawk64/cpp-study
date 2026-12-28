@@ -47,7 +47,6 @@ cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
 install_manifest.txt
 compile_commands.json
 
@@ -66,3 +65,32 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Makefile is deliberately NOT ignored: hand-written ones belong in the repo.
+# Build out of source so generated ones stay inside build/.
+
+# Compiler intermediates (preprocessed source, LLVM IR and bitcode)
+# Assembly (*.s) is not ignored, so annotated listings can be committed.
+*.i
+*.ii
+*.ll
+*.bc
+
+# Debug symbols and core dumps
+*.dSYM/
+core.[0-9]*
+
+# Coverage and profiling output
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+*.trace/
+perf.data*
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+*.swp
