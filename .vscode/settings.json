@@ -1,7 +1,6 @@
 {
     // No inline AI in this repo. Overrides user settings for this workspace only.
     "editor.inlineSuggest.enabled": false,
-
     // User settings enable some languages by name, so "*" alone is not enough.
     "github.copilot.enable": {
         "*": false,
@@ -14,11 +13,9 @@
     },
     "github.copilot.editor.enableAutoCompletions": false,
     "github.copilot.nextEditSuggestions.enabled": false,
-
     "geminicodeassist.enable": false,
     "geminicodeassist.inlineSuggestions.enableAuto": false,
     "geminicodeassist.inlineSuggestions.nextEditPredictions": false,
-
     "C_Cpp.copilotHover": "disabled",
     "workbench.colorTheme": "Visual Studio Dark - C++"
 }

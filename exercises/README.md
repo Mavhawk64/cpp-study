@@ -9,6 +9,6 @@ and the hints you used.
 
 | # | Exercise | Stage | Main idea | Status |
 |---|---|---|---|---|
-| 001 | [Checked integer arithmetic](001-checked-arithmetic/README.md) | 1 | Signed overflow and undefined behavior | Not started |
+| 001 | [Checked integer arithmetic](001-checked-arithmetic/README.md) | 1 | Signed overflow and undefined behavior | In progress |
 
 Status values: Not started, In progress, In review, Done.

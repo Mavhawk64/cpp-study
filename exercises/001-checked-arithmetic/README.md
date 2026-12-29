@@ -29,6 +29,8 @@ An n-bit two's complement integer ranges from -2^(n-1) to 2^(n-1) - 1. Choose
 
 Check your formula with n = 8 against the exhaustive test below.
 
+Follow-up from our discussion: [how many bits does a sum need?](MATH_LOG.md)
+
 ## Predictions
 
 Write these down before running anything:
